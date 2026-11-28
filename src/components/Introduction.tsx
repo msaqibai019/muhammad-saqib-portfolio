@@ -88,10 +88,7 @@ export function Introduction() {
           {/* ── Portrait side ── */}
           <div className="w-full lg:w-auto flex justify-center lg:justify-end shrink-0">
             {!imageError ? (
-              <div
-                className="relative rounded-2xl overflow-hidden border-2 border-[var(--border-color)] shadow-xl"
-                style={{ width: "clamp(180px, 36vw, 280px)", aspectRatio: "1038/1515" }}
-              >
+              <div className="relative rounded-full overflow-hidden border-2 border-[var(--border-color)] shadow-xl aspect-square w-52 h-52 sm:w-64 sm:h-64 lg:w-72 lg:h-72 shrink-0 bg-[var(--bg-surface)]">
                 <Image
                   src={personal.portraitImage}
                   alt={personal.portraitAlt}
@@ -104,12 +101,12 @@ export function Introduction() {
               </div>
             ) : (
               /* Polished fallback when portrait hasn't loaded */
-              <div className="w-48 h-48 sm:w-56 sm:h-56 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 flex flex-col justify-between shadow-sm">
-                <div className="w-12 h-12 rounded-xl bg-[var(--accent-badge-bg)] flex items-center justify-center font-bold text-xl text-[var(--accent-blue)]">
+              <div className="w-52 h-52 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 flex flex-col items-center justify-center text-center shadow-sm aspect-square">
+                <div className="w-12 h-12 rounded-xl bg-[var(--accent-badge-bg)] flex items-center justify-center font-bold text-xl text-[var(--accent-blue)] mb-2">
                   MS
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-[var(--accent-blue)] uppercase tracking-wider mb-1">Portfolio</div>
+                  <div className="text-xs font-bold text-[var(--accent-blue)] uppercase tracking-wider mb-0.5">Portfolio</div>
                   <div className="text-sm font-semibold text-[var(--text-primary)]">{personal.name}</div>
                   <div className="text-xs text-[var(--text-muted)]">Swat, Pakistan</div>
                 </div>
