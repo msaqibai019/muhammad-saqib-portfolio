@@ -5,9 +5,29 @@ import Image from "next/image";
 import { ArrowDown, Mail, ExternalLink, GraduationCap, Briefcase } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
+const CANDIDATE_PORTRAITS = [
+  "/images/profile.jpg",
+  "/images/profile.jfif",
+  "/images/profile.png",
+  "/images/profile.jpeg",
+  "/images/profile.webp",
+  "/images/profile.JPG",
+  "/images/profile.PNG",
+  "/images/profile.JPEG",
+];
+
 export function Introduction() {
   const { personal, experience } = portfolioData;
+  const [candidateIndex, setCandidateIndex] = useState(0);
   const [imageError, setImageError] = useState(false);
+
+  const handleImageError = () => {
+    if (candidateIndex < CANDIDATE_PORTRAITS.length - 1) {
+      setCandidateIndex((prev) => prev + 1);
+    } else {
+      setImageError(true);
+    }
+  };
 
   return (
     <section
@@ -88,20 +108,21 @@ export function Introduction() {
           {/* ── Portrait side ── */}
           <div className="w-full lg:w-auto flex justify-center lg:justify-end shrink-0">
             {!imageError ? (
-              <div className="relative rounded-full overflow-hidden border-2 border-[var(--border-color)] shadow-xl aspect-square w-52 h-52 sm:w-64 sm:h-64 lg:w-72 lg:h-72 shrink-0 bg-[var(--bg-surface)]">
+              <div className="relative rounded-full overflow-hidden border-2 border-[var(--border-color)] shadow-xl aspect-square w-64 h-64 sm:w-80 sm:h-80 lg:w-[340px] lg:h-[340px] xl:w-[360px] xl:h-[360px] shrink-0 bg-white">
                 <Image
-                  src={personal.portraitImage}
+                  src={CANDIDATE_PORTRAITS[candidateIndex]}
                   alt={personal.portraitAlt}
-                  width={1038}
-                  height={1515}
+                  width={1200}
+                  height={1200}
                   priority
-                  className="w-full h-full object-cover object-top"
-                  onError={() => setImageError(true)}
+                  unoptimized
+                  className="w-full h-full object-cover object-[50%_25%]"
+                  onError={handleImageError}
                 />
               </div>
             ) : (
               /* Polished fallback when portrait hasn't loaded */
-              <div className="w-52 h-52 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 flex flex-col items-center justify-center text-center shadow-sm aspect-square">
+              <div className="w-64 h-64 sm:w-80 sm:h-80 lg:w-[340px] lg:h-[340px] xl:w-[360px] xl:h-[360px] rounded-full border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 flex flex-col items-center justify-center text-center shadow-sm aspect-square">
                 <div className="w-12 h-12 rounded-xl bg-[var(--accent-badge-bg)] flex items-center justify-center font-bold text-xl text-[var(--accent-blue)] mb-2">
                   MS
                 </div>
