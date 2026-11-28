@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ─── Light Mode Design Tokens ─── */
+  :root {
+    /* Page surfaces */
+    --bg-page:          #F8F5EF;   /* Warm ivory page */
+    --bg-surface:       #FFFFFF;   /* Pure white card */
+    --bg-elevated:      #F1EDE4;   /* Elevated ivory */
+
+    /* Header — deep navy, clearly distinct from hero */
+    --header-bg:        #0F172A;
+    --header-border:    #1E293B;
+    --header-text:      #F1F5F9;
+    --header-muted:     #94A3B8;
+    --header-active:    #60A5FA;
+    --header-hover-bg:  rgba(255,255,255,0.08);
+
+    /* Borders */
+    --border-color:     #E2D9CC;
+
+    /* Typography */
+    --text-primary:     #0D1117;
+    --text-secondary:   #44505E;
+    --text-muted:       #6B7280;
+
+    /* Blue accent */
+    --accent-blue:        #1D4ED8;
+    --accent-blue-hover:  #1E40AF;
+    --accent-badge-bg:    #EFF6FF;
+    --accent-badge-text:  #1D4ED8;
+    --btn-primary-bg:     #1D4ED8;
+    --btn-primary-hover:  #1E40AF;
+
+    /* Focus ring */
+    --focus-ring:       #1D4ED8;
+
+    /* Section divider */
+    --divider:          #E2D9CC;
+  }
+
+  /* ─── Dark Mode Design Tokens ─── */
+  .dark {
+    /* Page surfaces */
+    --bg-page:          #0D1117;   /* Near-black page */
+    --bg-surface:       #161B22;   /* Raised dark card */
+    --bg-elevated:      #1C2230;   /* Deeper elevated */
+
+    /* Header — raised charcoal with visible border */
+    --header-bg:        #1A2234;
+    --header-border:    #2D3A50;
+    --header-text:      #E2E8F0;
+    --header-muted:     #94A3B8;
+    --header-active:    #93C5FD;
+    --header-hover-bg:  rgba(255,255,255,0.06);
+
+    /* Borders */
+    --border-color:     #2D3A50;
+
+    /* Typography */
+    --text-primary:     #E6EDF3;
+    --text-secondary:   #9DAAB8;
+    --text-muted:       #6B7A90;
+
+    /* Blue accent */
+    --accent-blue:        #60A5FA;
+    --accent-blue-hover:  #93C5FD;
+    --accent-badge-bg:    rgba(96,165,250,0.12);
+    --accent-badge-text:  #93C5FD;
+    --btn-primary-bg:     #1D4ED8;
+    --btn-primary-hover:  #2563EB;
+
+    /* Focus ring */
+    --focus-ring:       #60A5FA;
+
+    /* Section divider */
+    --divider:          #2D3A50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light dark;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* ─── Focus Styling ─── */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* ─── Smooth section scrolling with header offset ─── */
+  [id] {
+    scroll-margin-top: 72px;
+  }
+
+  /* ─── Reduced motion ─── */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer utilities {
+  /* Nav active underline */
+  .nav-active {
+    color: var(--header-active);
+    font-weight: 600;
+    position: relative;
+  }
+  .nav-active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--header-active);
+    border-radius: 1px;
+  }
+
+  /* Section label chip */
+  .section-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--accent-badge-bg);
+    color: var(--accent-badge-text);
+  }
+
+  /* Card surface */
+  .card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+  }
+
+  /* Button base */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 24px;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--btn-primary-bg);
+    transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+    white-space: nowrap;
+  }
+  .btn-primary:hover {
+    background: var(--btn-primary-hover);
+    box-shadow: 0 4px 14px rgba(29,78,216,0.35);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    white-space: nowrap;
+  }
+  .btn-secondary:hover {
+    background: var(--bg-surface);
+    border-color: var(--accent-blue);
+    transform: translateY(-1px);
+  }
+  .btn-secondary:active {
+    transform: translateY(0);
+  }
+}
