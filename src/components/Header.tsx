@@ -117,13 +117,57 @@ export function Header({ activeOverride }: { activeOverride?: string }) {
         {/* Brand */}
         <Link
           href="/"
-          className="text-base sm:text-lg font-bold tracking-tight text-[var(--header-text)] hover:text-[var(--header-active)] transition-colors rounded-sm shrink-0"
+          className="inline-flex items-center gap-2.5 text-base sm:text-lg font-bold tracking-tight text-[var(--header-text)] hover:text-[var(--header-active)] transition-colors rounded-md shrink-0 group"
           onClick={() => {
             setMenuOpen(false);
             if (isHome) setActiveSection("");
           }}
         >
-          {personal.name}
+          <svg
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+            className="w-8 h-8 shrink-0 rounded-lg shadow-sm transition-transform duration-200 group-hover:scale-105"
+          >
+            <defs>
+              <linearGradient
+                id="header-brand-bg"
+                x1="0"
+                y1="0"
+                x2="32"
+                y2="32"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0%" stopColor="#3B82F6" />
+                <stop offset="100%" stopColor="#1D4ED8" />
+              </linearGradient>
+            </defs>
+            <rect
+              x="0.5"
+              y="0.5"
+              width="31"
+              height="31"
+              rx="8"
+              fill="url(#header-brand-bg)"
+              stroke="rgba(255,255,255,0.22)"
+              strokeWidth="1"
+            />
+            <path
+              d="M6.5 22V10L11 16L15.5 10V22"
+              stroke="#FFFFFF"
+              strokeWidth="2.3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M25 11.6C24.4 10.4 23.2 10 21.8 10C19.8 10 18.6 11.2 18.6 12.8C18.6 14.5 20 15.3 22 15.9C24.2 16.5 25.4 17.4 25.4 19.2C25.4 20.9 24 22 21.8 22C20.2 22 19 21.4 18.4 20.3"
+              stroke="#FFFFFF"
+              strokeWidth="2.3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span>{personal.name}</span>
         </Link>
 
         {/* Desktop nav */}
